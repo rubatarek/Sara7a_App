@@ -1,4 +1,5 @@
 import { successResponse } from "./Utils/response/success.response.js";
+import { globalErrorHandler , NotFoundException } from "./Utils/response/error.response.js";
 import {authRouter ,messageRouter,userRouter} from "./Modules/index.js";
 
 const bootstrap = async(app,express) =>{
@@ -14,8 +15,10 @@ const bootstrap = async(app,express) =>{
     app.use("/api/v1/user", userRouter);
 
     app.all("/*dummy",(req,res) => {
-         return res.status(404).json({message:"Not Found Handler!!"});
+        NotFoundException("Not Found Handler!!");
     });
+
+    app.use(globalErrorHandler);
 };
     
 export default bootstrap;
